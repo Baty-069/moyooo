@@ -1,0 +1,367 @@
+/* Базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Навигация */
+/* ОБНОВЛЁННЫЕ СТИЛИ ДЛЯ ШАПКИ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(255, 255, 255, 0.98);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #2c3e50;
+    white-space: nowrap;
+}
+
+/* СТИЛИ ДЛЯ НАВИГАЦИИ НА ПК */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: #3498db;
+    background: rgba(52, 152, 219, 0.1);
+}
+
+/* МОБИЛЬНОЕ МЕНЮ */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #2c3e50;
+    padding: 0.5rem;
+}
+
+/* АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ */
+max-width: 768px {
+    .navbar {
+        padding: 1rem 5%;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 1rem 0;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        gap: 0;
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .nav-links a {
+        display: block;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        border-radius: 0;
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+    }
+}
+
+/* ДОПОЛНИТЕЛЬНО ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ ЭКРАНОВ */
+max-width: 480px {
+    .navbar {
+        padding: 0.8rem 4%;
+    }
+    
+    .logo {
+        font-size: 1.1rem;
+    }
+    
+    .nav-links a {
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Главный экран */
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 150px 0 100px;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease 0.2s both;
+}
+
+.cta-button {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.cta-button:hover {
+    background: #ff5252;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+}
+
+/* Секции */
+section {
+    padding: 100px 0;
+}
+
+.about {
+    background: #f8f9fa;
+}
+
+.projects {
+    background: white;
+}
+
+.contact {
+    background: #2c3e50;
+    color: white;
+}
+
+/* Карточки проектов */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.project-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+}
+
+/* Контакты */
+.contact-info {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* Подвал */
+footer {
+    background: #34495e;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+max-width: 768px {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav-links {
+        gap: 1rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Стили для секции змейки */
+.snake-section {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.game-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+#snakeCanvas {
+    border: 3px solid #4ecdc4;
+    border-radius: 10px;
+    background: #0f3460;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.game-stats {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.game-stats div {
+    margin: 5px 0;
+    font-size: 1.1rem;
+}
+
+.game-instructions {
+    opacity: 0.8;
+    margin-top: 20px;
+}
+/* УЛУЧШЕНИЯ ДЛЯ ВСЕГО САЙТА НА МОБИЛЬНЫХ */
+max-width: 768px {
+    /* Увеличиваем отступы для контента */
+    main {
+        margin-top: 70px !important;
+        padding: 1rem !important;
+    }
+    
+    /* Улучшаем читаемость текста */
+    h1 {
+        font-size: 2rem !important;
+        line-height: 1.3 !important;
+    }
+    
+    h2 {
+        font-size: 1.6rem !important;
+    }
+    
+    p {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+    }
+    
+    /* Улучшаем кнопки */
+    button, .cta-button {
+        padding: 14px 28px !important;
+        font-size: 1.1rem !important;
+        min-width: 140px !important;
+    }
+    
+    /* Улучшаем секции */
+    section {
+        padding: 60px 0 !important;
+    }
+    
+    .container {
+        padding: 0 15px !important;
+    }
+}
+
+/* ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ ЭКРАНОВ */
+max-width: 360px {
+    .navbar {
+        padding: 0.7rem 3% !important;
+    }
+    
+    .logo {
+        font-size: 1rem !important;
+    }
+    
+    h1 {
+        font-size: 1.8rem !important;
+    }
+    
+    button, .cta-button {
+        padding: 12px 24px !important;
+        font-size: 1rem !important;
+    }
+}
